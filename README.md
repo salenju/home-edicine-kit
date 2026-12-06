@@ -29,7 +29,22 @@ npm run build
 npm run preview
 ```
 
-部署到任意静态托管（需 HTTPS，PWA / 通知才可用），例如 GitHub Pages。应用代码仓与数据仓可以分开。
+部署到任意静态托管（需 HTTPS，PWA / 通知才可用）。应用代码仓与数据仓可以分开。
+
+### 部署到 GitHub Pages
+
+本仓库已配置 Actions：推送到 `main` 会自动构建并发布。
+
+1. 打开仓库 **Settings → Pages**
+2. **Source** 选 **GitHub Actions**
+3. 推送代码到 `main`（或手动跑 Actions 里的 `Deploy GitHub Pages`）
+4. 访问：https://salenju.github.io/home-edicine-kit/
+
+本地预览 Pages 构建结果：
+
+```bash
+GITHUB_PAGES=true npm run build && npm run preview
+```
 
 ## 配置 GitHub 同步
 

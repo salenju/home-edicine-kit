@@ -3,7 +3,11 @@ import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 
+// GitHub Pages 项目页地址为 https://<user>.github.io/<repo>/
+const repoBase = process.env.GITHUB_PAGES === 'true' ? '/home-edicine-kit/' : '/'
+
 export default defineConfig({
+  base: repoBase,
   plugins: [
     vue(),
     VitePWA({
@@ -17,7 +21,8 @@ export default defineConfig({
         background_color: '#f3f6f4',
         display: 'standalone',
         lang: 'zh-CN',
-        start_url: '/',
+        start_url: repoBase,
+        scope: repoBase,
         icons: [
           {
             src: 'pwa-192.png',
@@ -39,6 +44,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        navigateFallback: 'index.html',
       },
     }),
   ],
